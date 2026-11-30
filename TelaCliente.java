@@ -96,6 +96,12 @@ public class TelaCliente extends javax.swing.JInternalFrame {
 
         jLabel4.setText("Data Nascimento");
 
+        txtDataNascimento.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                txtDataNascimentoActionPerformed(evt);
+            }
+        });
+
         btnExcluir.setText("Excluir");
         btnExcluir.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
@@ -293,6 +299,10 @@ public class TelaCliente extends javax.swing.JInternalFrame {
             preencherTabela();
         }
     }//GEN-LAST:event_btnExcluirActionPerformed
+
+    private void txtDataNascimentoActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_txtDataNascimentoActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_txtDataNascimentoActionPerformed
 
 
     // Variables declaration - do not modify//GEN-BEGIN:variables

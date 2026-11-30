@@ -9,6 +9,7 @@ import conexao.Conexao;
 import java.sql.Connection;
 import java.sql.ResultSet;
 import java.sql.SQLException;
+import java.text.SimpleDateFormat;
 import java.util.ArrayList;
 import javax.swing.JOptionPane;
 import model.bean.Cliente;
@@ -116,12 +117,20 @@ public class ClienteDAO {
             stmt.setString(2, c.getTelefone());
             stmt.setString(3, c.getNome());
             stmt.setInt(4, c.getId());
-            //stmt.setDate(4, c.getDataNascimento());
+            
+            //SimpleDateFormat sdf = new SimpleDateFormat("dd/mm/yyyy");
+            //try{
+             //   java.util.Date dataAnalisada = sdf.parse(4, get.dataNascimento());
+               
+           // } catch ()
+            
+            
             
             stmt.executeUpdate();
             
             JOptionPane.showMessageDialog(null, "Cliente atualizado com sucesso");
         }
+        
      
         catch(SQLException ex) {
             JOptionPane.showMessageDialog(null, "Falha ao editar Cliente. Erro: "+ ex.getMessage());
