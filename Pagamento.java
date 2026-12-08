@@ -1,19 +1,15 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
- */
 package model.bean;
 
-/**
- *
- * @author Aluno
- */
+import java.math.BigDecimal;
+import java.util.Objects;
+
+
 public class Pagamento {
     private int idPagamento;
     private String tipo;
-    private double juros;
+    private BigDecimal juros;
     
-    //getters and setters
+    
 
     public int getIdPagamento() {
         return idPagamento;
@@ -31,12 +27,34 @@ public class Pagamento {
         this.tipo = tipo;
     }
 
-    public double getJuros() {
+    public BigDecimal getJuros() {
         return juros;
     }
 
-    public void setJuros(double juros) {
+    public void setJuros(BigDecimal juros) {
         this.juros = juros;
+    }
+
+    @Override
+    public String toString() {
+        return tipo == null ? "" : tipo;
+    }
+
+    @Override
+    public boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (obj == null || getClass() != obj.getClass()) {
+            return false;
+        }
+        Pagamento pagamento = (Pagamento) obj;
+        return this.idPagamento == pagamento.idPagamento; 
+    }
+
+    @Override
+    public int hashCode() {
+        return Objects.hash(idPagamento); 
     }
     
 }

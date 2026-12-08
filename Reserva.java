@@ -1,26 +1,31 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
- */
-package model.bean;
-import java.util.Date;
 
-/**
- *
- * @author Aluno
- */
+
+
+
+package model.bean;
+import java.math.BigDecimal;
+import java.time.LocalDate;
+
+
+
+
+
 public class Reserva {
     private int id_reserva;
-    private Date data_reserva;
-    private Date data_limite_pagamento;
-    private double valor_reserva;
-    private Cliente cliente;//associação com a classe cliente
+    private LocalDate data_reserva;
+    private LocalDate data_limite_pagamento;
+    private BigDecimal valor_reserva;
+    private Cliente cliente;
     private Pacote pacote;
     private Pagamento pagamento;
     
-    //getters and setters
+    
 
     public int getId_reserva() {
+        return id_reserva;
+    }
+
+    public int getIdReserva() {
         return id_reserva;
     }
 
@@ -28,33 +33,61 @@ public class Reserva {
         this.id_reserva = id_reserva;
     }
 
-    public Date getData_reserva() {
+    public void setIdReserva(int id_reserva) {
+        this.id_reserva = id_reserva;
+    }
+
+    public LocalDate getDataReserva() {
         return data_reserva;
     }
 
-    public void setData_reserva(Date data_reserva) {
+    public void setDataReserva(LocalDate data_reserva) {
         this.data_reserva = data_reserva;
     }
 
-    public Date getData_limite_pagamento() {
+    public LocalDate getData_reserva() {
+        return data_reserva;
+    }
+
+    public void setData_reserva(LocalDate data_reserva) {
+        this.data_reserva = data_reserva;
+    }
+
+    public LocalDate getDataLimitePagamento() {
         return data_limite_pagamento;
     }
 
-    public void setData_limite_pagamento(Date data_limite_pagamento) {
+    public void setDataLimitePagamento(LocalDate data_limite_pagamento) {
         this.data_limite_pagamento = data_limite_pagamento;
     }
 
-    public double getValor_reserva() {
+    public LocalDate getData_limite_pagamento() {
+        return data_limite_pagamento;
+    }
+
+    public void setData_limite_pagamento(LocalDate data_limite_pagamento) {
+        this.data_limite_pagamento = data_limite_pagamento;
+    }
+
+    public BigDecimal getValorReserva() {
         return valor_reserva;
     }
 
-    public void setValor_reserva(double valor_reserva) {
+    public void setValorReserva(BigDecimal valor_reserva) {
         this.valor_reserva = valor_reserva;
+    }
+
+    public double getValor_reserva() {
+        return valor_reserva != null ? valor_reserva.doubleValue() : 0;
+    }
+
+    public void setValor_reserva(double valor_reserva) {
+        this.valor_reserva = BigDecimal.valueOf(valor_reserva);
     }
 
     
     
-    //getter and setter dos atributos da associação
+    
     public Cliente getCliente() {
         return cliente;
     }

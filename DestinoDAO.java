@@ -1,7 +1,7 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
- */
+
+
+
+
 package model.dao;
 import java.sql.PreparedStatement;
 import conexao.Conexao;
@@ -13,10 +13,10 @@ import java.util.ArrayList;
 import javax.swing.JOptionPane;
 import model.bean.Cliente;
 import model.bean.Destino;
-/**
- *
- * @author Aluno
- */
+
+
+
+
 public class DestinoDAO {
     public void create(Destino d){
         Connection con = Conexao.getConexao();
@@ -31,7 +31,7 @@ public class DestinoDAO {
             JOptionPane.showMessageDialog(null, "Destino Cadastrado com sucesso!");
         }
         catch(SQLException ex) {
-            JOptionPane.showMessageDialog(null, "Falha ao cadastrar Destino. Erro: "+ ex.getMessage());
+            throw new IllegalStateException("Falha ao cadastrar destino: " + ex.getMessage(), ex);
         }
         finally {
             Conexao.fecharConexao(con, stmt);
@@ -60,7 +60,7 @@ public class DestinoDAO {
             }
         }
         catch(SQLException ex) {
-            JOptionPane.showMessageDialog(null, "Falha ao consultar Destinos. Erro: "+ ex.getMessage());
+            throw new IllegalStateException("Falha ao consultar destinos: " + ex.getMessage(), ex);
         }
         finally {
             Conexao.fecharConexao(con, stmt, rs);
@@ -89,7 +89,7 @@ public class DestinoDAO {
             }
         }
         catch(SQLException ex) {
-            JOptionPane.showMessageDialog(null, "Falha ao buscar Destinos. Erro: "+ ex.getMessage());
+            throw new IllegalStateException("Falha ao buscar destino: " + ex.getMessage(), ex);
         }
         finally {
             Conexao.fecharConexao(con, stmt, rs);
@@ -102,8 +102,8 @@ public class DestinoDAO {
         
         try{
             String query = "UPDATE destino "
-                    + "SET nome  = ?, descricao = ?"
-                    + "WHERE id_descricao = ?";
+                    + "SET nome = ?, descricao = ? "
+                    + "WHERE id_destino = ?";
             stmt = con.prepareStatement(query);
             stmt.setString(1, d.getNome());
             stmt.setString(2, d.getDescricao());
@@ -115,7 +115,7 @@ public class DestinoDAO {
         
      
         catch(SQLException ex) {
-            JOptionPane.showMessageDialog(null, "Falha ao editar Destino. Erro: "+ ex.getMessage());
+            throw new IllegalStateException("Falha ao atualizar destino: " + ex.getMessage(), ex);
         }
         finally {
             Conexao.fecharConexao(con, stmt);
@@ -126,7 +126,7 @@ public class DestinoDAO {
         PreparedStatement stmt = null;
 
         try{
-            String query = "DELETE FROM cliente WHERE id_destino = ? ";
+            String query = "DELETE FROM destino WHERE id_destino = ? ";
             stmt = con.prepareStatement(query);
 
             stmt.setInt(1, d.getId());
@@ -138,7 +138,7 @@ public class DestinoDAO {
         }
 
         catch(SQLException ex) {
-            JOptionPane.showMessageDialog(null, "Falha ao excluir Destino. Erro: "+ ex.getMessage());
+            throw new IllegalStateException("Falha ao excluir destino: " + ex.getMessage(), ex);
         }
         finally {
             Conexao.fecharConexao(con, stmt);

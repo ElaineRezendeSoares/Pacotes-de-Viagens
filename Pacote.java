@@ -1,29 +1,35 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
- */
-package model.bean;
-import java.util.Date;
 
-/**
- *
- * @author Aluno
- */
+package model.bean;
+import java.time.LocalDate;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Objects;
+
+
 public class Pacote {
     private int id;
     private int duracao;
     private String roteiro;
     private String titulo;
-    private Date dataSaida;
-    private Date DataEntrada;
+    private LocalDate dataSaida;
+    private LocalDate dataChegada;
+    private List<Destino> destinos = new ArrayList<>();
     
-    //Métodos Getters e Setters
+    
 
     public int getId() {
         return id;
     }
 
+    public int getIdPacote() {
+        return id;
+    }
+
     public void setId(int id) {
+        this.id = id;
+    }
+
+    public void setIdPacote(int id) {
         this.id = id;
     }
 
@@ -51,20 +57,49 @@ public class Pacote {
         this.titulo = titulo;
     }
 
-    public Date getDataSaida() {
+    public LocalDate getDataSaida() {
         return dataSaida;
     }
 
-    public void setDataSaida(Date dataSaida) {
+    public void setDataSaida(LocalDate dataSaida) {
         this.dataSaida = dataSaida;
     }
 
-    public Date getDataEntrada() {
-        return DataEntrada;
+    public LocalDate getDataChegada() {
+        return dataChegada;
     }
 
-    public void setDataEntrada(Date DataEntrada) {
-        this.DataEntrada = DataEntrada;
+    public void setDataChegada(LocalDate dataChegada) {
+        this.dataChegada = dataChegada;
     }
-    
+
+    public List<Destino> getDestinos() {
+        return destinos;
+    }
+
+    public void setDestinos(List<Destino> destinos) {
+        this.destinos = destinos == null ? new ArrayList<>() : destinos;
+    }
+
+    @Override
+    public String toString() {
+        return titulo == null ? "" : titulo;
+    }
+
+    @Override
+    public boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (obj == null || getClass() != obj.getClass()) {
+            return false;
+        }
+        Pacote pacote = (Pacote) obj;
+        return this.id == pacote.id; 
+    }
+
+    @Override
+    public int hashCode() {
+        return Objects.hash(id); 
+    }
 }

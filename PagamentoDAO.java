@@ -1,7 +1,7 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
- */
+
+
+
+
 package model.dao;
 import java.sql.PreparedStatement;
 import conexao.Conexao;
@@ -12,10 +12,10 @@ import java.text.SimpleDateFormat;
 import java.util.ArrayList;
 import javax.swing.JOptionPane;
 import model.bean.Pagamento;
-/**
- *
- * @author Aluno
- */
+
+
+
+
 public class PagamentoDAO {
     public void create(Pagamento pag){
         Connection con = Conexao.getConexao();
@@ -24,7 +24,7 @@ public class PagamentoDAO {
             String query = "INSERT INTO pagamento(tipo, juros ) VALUES(?,?)";
             stmt = con.prepareStatement(query);
             stmt.setString(1, pag.getTipo());
-            stmt.setDouble(2, pag.getJuros());
+            stmt.setBigDecimal(2, pag.getJuros());
             
             
             stmt.executeUpdate();
@@ -32,7 +32,7 @@ public class PagamentoDAO {
             JOptionPane.showMessageDialog(null, "Pagamento Cadastrado com sucesso!");
         }
         catch(SQLException ex) {
-            JOptionPane.showMessageDialog(null, "Falha ao cadastrar Pagamento. Erro: "+ ex.getMessage());
+            throw new IllegalStateException("Falha ao cadastrar pagamento: " + ex.getMessage(), ex);
         }
         finally {
             Conexao.fecharConexao(con, stmt);
@@ -53,15 +53,15 @@ public class PagamentoDAO {
             
             while(rs.next()){
                 Pagamento pag = new Pagamento();
-                pag.setId(rs.getInt("id_pagamento"));
+                pag.setIdPagamento(rs.getInt("id_pagamento"));
                 pag.setTipo(rs.getString("tipo"));
-                pag.setJuros(rs.getDouble("juros"));
+                pag.setJuros(rs.getBigDecimal("juros"));
                 
                 listaPagamentos.add(pag);
             }
         }
         catch(SQLException ex) {
-            JOptionPane.showMessageDialog(null, "Falha ao consultar Pagamento. Erro: "+ ex.getMessage());
+            throw new IllegalStateException("Falha ao consultar pagamentos: " + ex.getMessage(), ex);
         }
         finally {
             Conexao.fecharConexao(con, stmt, rs);
@@ -82,15 +82,15 @@ public class PagamentoDAO {
             
             if(rs.next()){
                 Pagamento pag = new Pagamento();
-                pag.setId(rs.getInt("id_pagamento"));
+                pag.setIdPagamento(rs.getInt("id_pagamento"));
                 pag.setTipo(rs.getString("tipo"));
-                pag.setJuros(rs.getDouble("juros"));
+                pag.setJuros(rs.getBigDecimal("juros"));
                 
                 return pag;
             }
         }
         catch(SQLException ex) {
-            JOptionPane.showMessageDialog(null, "Falha ao buscar Pagamentos. Erro: "+ ex.getMessage());
+            throw new IllegalStateException("Falha ao buscar pagamento: " + ex.getMessage(), ex);
         }
         finally {
             Conexao.fecharConexao(con, stmt, rs);
@@ -103,12 +103,12 @@ public class PagamentoDAO {
         
         try{
             String query = "UPDATE pagamento "
-                    + "SET tipo  = ?, juros = ?,"
+                    + "SET tipo = ?, juros = ? "
                     + "WHERE id_pagamento = ?";
             stmt = con.prepareStatement(query);
             stmt.setString(1, pag.getTipo());
-            stmt.setString(2, pag.getJuros());
-            stmt.setInt(3, pag.getId());
+            stmt.setBigDecimal(2, pag.getJuros());
+            stmt.setInt(3, pag.getIdPagamento());
             
             stmt.executeUpdate();
             
@@ -117,7 +117,7 @@ public class PagamentoDAO {
         
      
         catch(SQLException ex) {
-            JOptionPane.showMessageDialog(null, "Falha ao editar Pagamento. Erro: "+ ex.getMessage());
+            throw new IllegalStateException("Falha ao atualizar pagamento: " + ex.getMessage(), ex);
         }
         finally {
             Conexao.fecharConexao(con, stmt);
@@ -131,7 +131,7 @@ public class PagamentoDAO {
             String query = "DELETE FROM pagamento WHERE id_pagamento = ? ";
             stmt = con.prepareStatement(query);
 
-            stmt.setInt(1, pag.getId());
+            stmt.setInt(1, pag.getIdPagamento());
 
             stmt.executeUpdate();
 
@@ -139,7 +139,7 @@ public class PagamentoDAO {
         }
 
         catch(SQLException ex) {
-            JOptionPane.showMessageDialog(null, "Falha ao excluir Pagamento. Erro: "+ ex.getMessage());
+            throw new IllegalStateException("Falha ao excluir pagamento: " + ex.getMessage(), ex);
         }
         finally {
             Conexao.fecharConexao(con, stmt);

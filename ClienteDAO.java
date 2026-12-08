@@ -1,7 +1,7 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
- */
+
+
+
+
 package model.dao;
 
 import java.sql.PreparedStatement;
@@ -9,33 +9,34 @@ import conexao.Conexao;
 import java.sql.Connection;
 import java.sql.ResultSet;
 import java.sql.SQLException;
-import java.text.SimpleDateFormat;
 import java.util.ArrayList;
 import javax.swing.JOptionPane;
 import model.bean.Cliente;
 
-/**
- *
- * @author Aluno
- */
+
+
+
+
 public class ClienteDAO {
     public void create(Cliente c){
         Connection con = Conexao.getConexao();
         PreparedStatement stmt = null;
         try{
-            String query = "INSERT INTO cliente(cpf, telefone, nome ) VALUES(?,?,?)";//removi data nasc
+            String query = "INSERT INTO cliente(cpf, telefone, nome, data_nasc) VALUES(?,?,?,?)";
             stmt = con.prepareStatement(query);
             stmt.setString(1, c.getCpf());
             stmt.setString(2, c.getTelefone());
             stmt.setString(3, c.getNome());
-            //stmt.setDate(4, c.getDataNascimento());
+            stmt.setDate(4, c.getDataNascimento() != null
+                    ? new java.sql.Date(c.getDataNascimento().getTime())
+                    : null);
             
             stmt.executeUpdate();
             
             JOptionPane.showMessageDialog(null, "Cliente Cadastrado com sucesso!");
         }
         catch(SQLException ex) {
-            JOptionPane.showMessageDialog(null, "Falha ao cadastrar Cliente. Erro: "+ ex.getMessage());
+            throw new IllegalStateException("Falha ao cadastrar cliente: " + ex.getMessage(), ex);
         }
         finally {
             Conexao.fecharConexao(con, stmt);
@@ -60,13 +61,13 @@ public class ClienteDAO {
                 c.setCpf(rs.getString("cpf"));
                 c.setTelefone(rs.getString("telefone"));
                 c.setNome(rs.getString("nome"));
-                //c.setDataNascimento(rs.getDate("data_nasc"));
+                c.setDataNascimento(rs.getDate("data_nasc"));
                 
                 listaClientes.add(c);
             }
         }
         catch(SQLException ex) {
-            JOptionPane.showMessageDialog(null, "Falha ao consultar Clientes. Erro: "+ ex.getMessage());
+            throw new IllegalStateException("Falha ao consultar clientes: " + ex.getMessage(), ex);
         }
         finally {
             Conexao.fecharConexao(con, stmt, rs);
@@ -91,13 +92,13 @@ public class ClienteDAO {
                 c.setCpf(rs.getString("cpf"));
                 c.setTelefone(rs.getString("telefone"));
                 c.setNome(rs.getString("nome"));
-                //c.setDataNascimento(rs.getDate("data_nasc"));
+                c.setDataNascimento(rs.getDate("data_nasc"));
                 
                 return c;
             }
         }
         catch(SQLException ex) {
-            JOptionPane.showMessageDialog(null, "Falha ao buscar Clientes. Erro: "+ ex.getMessage());
+            throw new IllegalStateException("Falha ao buscar cliente: " + ex.getMessage(), ex);
         }
         finally {
             Conexao.fecharConexao(con, stmt, rs);
@@ -110,21 +111,16 @@ public class ClienteDAO {
         
         try{
             String query = "UPDATE cliente "
-                    + "SET cpf  = ?, telefone = ?, nome = ?"
+                    + "SET cpf = ?, telefone = ?, nome = ?, data_nasc = ? "
                     + "WHERE id_cliente = ?";
             stmt = con.prepareStatement(query);
             stmt.setString(1, c.getCpf());
             stmt.setString(2, c.getTelefone());
             stmt.setString(3, c.getNome());
-            stmt.setInt(4, c.getId());
-            
-            //SimpleDateFormat sdf = new SimpleDateFormat("dd/mm/yyyy");
-            //try{
-             //   java.util.Date dataAnalisada = sdf.parse(4, get.dataNascimento());
-               
-           // } catch ()
-            
-            
+            stmt.setDate(4, c.getDataNascimento() != null
+                    ? new java.sql.Date(c.getDataNascimento().getTime())
+                    : null);
+            stmt.setInt(5, c.getId());
             
             stmt.executeUpdate();
             
@@ -133,7 +129,7 @@ public class ClienteDAO {
         
      
         catch(SQLException ex) {
-            JOptionPane.showMessageDialog(null, "Falha ao editar Cliente. Erro: "+ ex.getMessage());
+            throw new IllegalStateException("Falha ao atualizar cliente: " + ex.getMessage(), ex);
         }
         finally {
             Conexao.fecharConexao(con, stmt);
@@ -148,7 +144,7 @@ public class ClienteDAO {
             stmt = con.prepareStatement(query);
 
             stmt.setInt(1, c.getId());
-            //stmt.setDate(4, c.getDataNascimento());
+            
 
             stmt.executeUpdate();
 
@@ -156,7 +152,7 @@ public class ClienteDAO {
         }
 
         catch(SQLException ex) {
-            JOptionPane.showMessageDialog(null, "Falha ao excluir Cliente. Erro: "+ ex.getMessage());
+            throw new IllegalStateException("Falha ao excluir cliente: " + ex.getMessage(), ex);
         }
         finally {
             Conexao.fecharConexao(con, stmt);
